@@ -2,9 +2,9 @@ import rasterio
 import numpy as np
 import matplotlib.pyplot as plt
 
+#flow direction
 def read_DEM(path):
     """
-
     :param path: DEM file path (.tif)
     :return: dem_read : read DEM file ready to be processed.
     dx_read : pixel width.
@@ -106,12 +106,15 @@ def plot_flowdir(dem) :
         fig.colorbar(im, ax=ax, label="Code D8")
         plt.show()
     return
+#flow accumulation
 
-dem_path = "temp_data/dem_test.tif"
-dem_read = read_DEM(dem_path)
-flowdir_map1 = D8_flowdir(dem_read[0],dem_read[1], dem_read[2], dem_read[3])
-print(flowdir_map1)
-flowdir_plot1 = plot_flowdir(flowdir_map1)
+
+if __name__ == "__main__":
+    dem_path = "temp_data/dem_test.tif"
+    dem_values, dx_dem, dy_dem, dem_mask = read_DEM(dem_path)
+    flowdir_map1 = D8_flowdir(dem_values, dx_dem, dy_dem, dem_mask)
+    print(flowdir_map1)
+    flowdir_plot1 = plot_flowdir(flowdir_map1)
 
 
 
