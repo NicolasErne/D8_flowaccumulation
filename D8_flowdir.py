@@ -3,6 +3,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def read_DEM(path):
+    """
+
+    :param path: DEM file path (.tif)
+    :return: dem_read : read DEM file ready to be processed.
+    dx_read : pixel width.
+    dy_read : pixel height.
+    mask_nodata : mask attributed to empty values
+    """
     with rasterio.open(path) as src:
         dem_read= src.read(1, masked=True).astype(np.float32)
         dx_read, dy_read = src.res
@@ -12,6 +20,7 @@ def read_DEM(path):
         return dem_read, dx_read, dy_read, mask_nodata
 def D8_flowdir(DEM,dx, dy, mask_nodata) :
     """
+    Computes the flow direction based on a dem from the read_DEM func.
     :param DEM: entry DEM SwissALTI3D
     :param dx: pixel's width
     :param dy: pixel's height
@@ -55,6 +64,11 @@ def D8_flowdir(DEM,dx, dy, mask_nodata) :
                     flow_dir[i,j] = dirmap[k]
     return flow_dir
 def plot_flowdir(dem) :
+    """
+    plots the dem flow direction raster, if the raster is bigger than (10,10) the flow direction is not shown.
+    :param dem: dem array from D8_flowdir func.
+    :return: none
+    """
     fig, ax = plt.subplots()
     l, c = dem.shape
     s = 0.40
@@ -91,6 +105,7 @@ def plot_flowdir(dem) :
         im = ax.imshow(dem, cmap="terrain")
         fig.colorbar(im, ax=ax, label="Code D8")
         plt.show()
+    return
 
 dem_path = "temp_data/dem_test.tif"
 dem_read = read_DEM(dem_path)
