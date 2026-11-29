@@ -17,7 +17,7 @@ def read_DEM(path):
         mask_nodata = np.ma.getmaskarray(dem_read)  # array booléen normal
         dem_values = dem_read.filled(np.nan)  # array numpy normal, NaN au NoData
         print(src.nodata, np.argwhere(mask_nodata))  # → -9999.0 [[6 1]]
-        return dem_read, dx_read, dy_read, mask_nodata
+        return dem_values, dx_read, dy_read, mask_nodata
 def D8_flowdir(DEM,dx, dy, mask_nodata) :
     """
     Computes the flow direction based on a dem from the read_DEM func.
@@ -74,7 +74,7 @@ def plot_flowdir(dem) :
     s = 0.40
     style = dict(head_width=0.15, head_length=0.15,
                  length_includes_head=True, color="k")
-    if dem.shape <= (10,10) :
+    if dem.size <= 100 :
         for i in range(l):
             for j in range(c):
                 if dem[i, j] == 1:
@@ -97,8 +97,8 @@ def plot_flowdir(dem) :
                     ax.annotate("NoData", (j, i), ha="center", va="center", fontsize=7)
                 elif dem[i,j] == 0:
                     ax.scatter(j,i, s=5, color="r", label ="Outlet")
+                    fig.legend()
         im = ax.imshow(dem, cmap="terrain")
-        fig.legend()
         fig.colorbar(im, ax=ax, label="Code D8")
         plt.show()
     else :
